@@ -850,7 +850,7 @@ function openSheet(id, it, itemIdx, playNow) {
   $(".x", dlg).onclick = () => dlg.close();
   dlg.onclick = (ev) => { if (ev.target === dlg) dlg.close(); };
   dlg.showModal();
-  if (playNow && vp) { vp.click(); requestAnimationFrame(() => $(".vid", dlg).scrollIntoView({block: "start"})); }
+  if (playNow && vp) { vp.click(); requestAnimationFrame(() => $(".vid", dlg).scrollIntoView({block: "center"})); }
 }
 
 /* ---------- Rest timer ---------- */
