@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plate by Plate · Two-Phase Home Program</title>
 <meta name="description" content="A two-phase home training plan with dumbbells and a treadmill: daily sessions, step-by-step pictures, demo videos and a progress tracker.">
@@ -598,6 +599,46 @@ details.prep{margin-top:16px;border-radius:20px}.ex .set{border-radius:50%}.ex.n
  .cover-copy:has(.spec) p{flex:1}
  .sheetlog p{float:none;line-height:1.5}.sheetlog details{margin-top:4px}
 }
+
+html{color-scheme:only light}
+@media(prefers-color-scheme:dark){html{color-scheme:only dark}}
+.cover{color-scheme:only light;background-color:#ebe8de}
+.cover .rotor{z-index:0;pointer-events:none}
+.cover .cover-copy{position:relative;z-index:1;background:transparent;color:#161614}
+.cover-copy :is(h1,p,.edition){background:transparent;color:inherit}
+.cover:after{z-index:2;pointer-events:none}
+.week-list{background:var(--card);padding:6px 18px;border-radius:22px}
+.week-day:last-child,.ex:last-child{border-bottom:0}
+.week-day.is-today .d,.week-day.is-today .d small{background:var(--signal);color:#151512}
+.week-day .d{border-radius:50%;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--line)}
+.week-day h3{font-size:20px;letter-spacing:-.03em}
+.week-day .meta-line{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;color:var(--muted);font-size:13px}
+.meta-line span{display:inline-flex;gap:5px;align-items:center}
+.meta-line svg{width:15px;height:15px}
+.lib-grid .lib-card{border-radius:18px;background:var(--card);padding:8px;border:0;overflow:hidden}
+.lib-grid .lib-card img{object-fit:contain;background:#e9ecea;border-radius:12px}
+.lib-card .grp{color:var(--accent);font-size:13px;font-weight:650}
+.lib-card div{min-width:0;overflow-wrap:anywhere}
+#player{border-radius:26px;background:var(--card)}
+#player section>p{padding:14px 0}
+#player .finish{padding:8px 0}
+#player .finish p{margin:12px auto 18px}
+#player .finish h2{transform-origin:center}
+#player .finish strong{display:inline-grid;place-items:center;width:110px;height:110px;border:9px double currentColor;border-radius:50%;font-size:54px}
+#remain{display:grid;place-items:center;position:relative;isolation:isolate;width:min(59vw,32dvh,260px);aspect-ratio:1;margin:auto;border-radius:50%;background:conic-gradient(var(--signal) var(--left),var(--sunk) 0);font-size:min(12vw,7dvh,58px);color:var(--ink)}
+#remain:before,#remain:after{content:"";position:absolute;inset:8px;border-radius:50%;background:repeating-conic-gradient(var(--muted) 0 1deg,var(--card) 1deg 6deg);border:6px solid var(--card);z-index:-1}
+#remain:after{inset:24px;background:var(--card)}
+@media(max-width:620px){
+.week-list{padding:0 10px}.week-day{grid-template-columns:50px minmax(0,1fr) 16px;gap:8px}.week-day .d{width:50px;height:50px}.week-day .d b{font-size:18px}
+.week-day .meta-line{font-size:12px}.lib-grid .lib-card img{width:34%;height:auto;aspect-ratio:1.35}
+#player{border-radius:24px 24px 0 0}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.lib-grid .lib-card:hover,.cta button:hover{transform:translateY(-3px)}
+.cta button,.rotor{transition:transform .35s cubic-bezier(.22,.7,.2,1)}
+.cover:has(#go:hover) .rotor{transform:translateY(-50%) rotate(-6deg)}
+}
+@media(forced-colors:active){.cover .rotor{display:none}.cta button,.days button[aria-pressed=true],.set{border:2px solid ButtonText}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 </head>
@@ -1664,12 +1705,12 @@ function coach(){
  undo={key,n,best:{...S.best}}
  if(input?.value){S.best??={};S.best[e.id]=Math.max(S.best[e.id]||0,+input.value)}
  toggleSet(i,n+1);navigator.vibrate?.(25)
- const j=nextMove(),sec=restFor(it)
+ const j=nextMove();let sec=restFor(it)
  if(j<0||!sec){coach();return}
  stage('<div class="finish"><h2>Rest</h2><output id="remain"></output><p>Next · '+esc(EX[plan().items[j].id].name)+'</p><button id="more">+15 seconds</button><button class="action" id="skip">Next set →</button>'+undoButton()+'</div>')
  deadline=Date.now()+sec*1000
- const tick=()=>{let left=Math.ceil((deadline-Date.now())/1000);if(left<=0){beep();coach()}else $('#remain').textContent=fmt(left)}
- $('#more').onclick=()=>{deadline+=15000;tick()};$('#skip').onclick=coach
+ const tick=()=>{let left=Math.ceil((deadline-Date.now())/1000);if(left<=0){beep();coach()}else {const dial=$('#remain');dial.textContent=fmt(left);dial.style.setProperty('--left',Math.min(100,left/sec*100)+'%')}}
+ $('#more').onclick=()=>{deadline+=15000;sec+=15;tick()};$('#skip').onclick=coach
  interval=setInterval(tick,250);tick()
  }
 }
@@ -1919,7 +1960,7 @@ function renderLibrary() {
   const list = EXERCISES.filter(e => (libGroup === "All" || e.group === libGroup) && (e.name + " " + e.muscles).toLowerCase().includes(libQ.toLowerCase()));
   const v = $("#v-library");
   if (!v.dataset.built) {
-    v.innerHTML = `<div class="page-title"><h1>Moves</h1><p>All ${EXERCISES.length} exercises, each with step-by-step pictures, a demo video, cues and the mistakes to avoid.</p></div>
+    v.innerHTML = `<div class="page-title"><h1>Moves</h1><p>${EXERCISES.length} illustrated moves with video demos.</p></div>
       <div class="lib-tools"><label class="search-box">${ic("search")}<input class="search" type="search" placeholder="Search a move or muscle" aria-label="Search moves"></label>
       <div class="chips" role="group" aria-label="Filter by group">${groups.map(g => `<button class="chip" data-g="${g}">${g}</button>`).join("")}</div></div><div class="lib-grid"></div>`;
     $(".search", v).oninput = (ev) => { libQ = ev.target.value; renderLibrary(); };
