@@ -639,6 +639,58 @@ html{color-scheme:only light}
 .cover:has(#go:hover) .rotor{transform:translateY(-50%) rotate(-6deg)}
 }
 @media(forced-colors:active){.cover .rotor{display:none}.cta button,.days button[aria-pressed=true],.set{border:2px solid ButtonText}}
+
+.race,.archive,.pulse,.manual{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin:18px 0;isolation:isolate}
+:is(.race,.archive,.pulse,.manual) h1,.pulse strong,.race-week h2{font:400 clamp(44px,5.8vw,84px)/1.08 var(--display);text-transform:uppercase;transform:skew(-7deg);transform-origin:left bottom;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.race-photo,.manual button{isolation:isolate;position:relative;overflow:hidden;background:#161615;color:#fff;border-radius:22px;display:flex;flex-direction:column;justify-content:end;padding:30px}
+:is(.race-photo,.manual button) img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:69% 35%;z-index:-2;transition:transform .45s}
+:is(.race-photo,.manual button):after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(10deg,#090907ef,transparent 90%)}
+.race-photo strong{color:#fff;font-size:17px;display:block;margin-bottom:10px}
+.race-week,.manual section,.pulse{background:#f3f0e5;color:#151614;border-radius:22px;padding:28px}
+.race-week h2{font-size:42px}.race-week small,.pulse small{font-size:.54em}
+.racks,.bars{display:flex;align-items:end;gap:6px;margin-top:15px}
+.racks .rack,.bars button{border:none;display:flex;flex:1;min-width:0;align-items:center;flex-direction:column;padding:0;gap:5px;background:none;color:inherit;font-size:13px;font-weight:600;text-align:center}
+.rack i,.bars i{display:block;width:80%;border-radius:5px;background:repeating-linear-gradient(to top,#20221f 0 6px,transparent 6px 8px)}
+.rack[aria-current=date] i,.rack:hover i{background:repeating-linear-gradient(to top,var(--signal) 0 6px,transparent 6px 8px)}
+.rack[aria-current=date]{text-decoration:underline;text-underline-offset:4px}
+.brief summary{cursor:pointer;font-weight:650}.brief p{color:var(--muted);margin-top:10px}
+.week-list .week-day{grid-template-columns:158px 64px minmax(0,1fr) auto}
+.portrait img{display:block;width:100%;height:94px;object-fit:cover;object-position:68% 32%;border-radius:12px}
+.archive{background:var(--signal);color:#151614;overflow:hidden;border-radius:24px;align-items:center;grid-template-columns:1fr 1.25fr}
+.archive-copy{padding:32px;min-width:0}.archive p,.manual p,.pulse p,.race-photo p{margin-top:10px}
+.archive .search-box{margin-top:24px}.archive .search{min-width:0;width:100%}
+.film{transform:rotate(-8deg);background:#161815;padding:16px 0;position:relative;margin-right:-2%;box-shadow:0 12px 22px #28130344}
+.film:before,.film:after{content:"";height:6px;position:absolute;left:6px;right:6px;top:5px;background:repeating-linear-gradient(90deg,#f4f1e8 0 10px,transparent 10px 19px)}
+.film:after{top:auto;bottom:5px}
+.film img{display:block;width:100%;height:clamp(155px,18vw,248px);object-fit:contain;background:#e9ecea}
+.film:empty{visibility:hidden}.hits{margin-bottom:12px;font-weight:600}
+.frame{display:block;position:relative;width:100%}.frame i,.ordinal{font:400 18px/1 var(--display);color:var(--accent)}
+.frame i{background:#171815;color:#fff;position:absolute;left:0;bottom:0;border-radius:0 9px 0 9px;padding:6px 8px;font-size:14px}
+.lib-grid .lib-card .frame img{width:100%;aspect-ratio:1.8}.lib-card b{font-size:18px}
+.pulse{grid-template-columns:1fr 1.3fr;align-items:center;padding:38px;background:linear-gradient(120deg,#faf8ee,#dbd7cc)}
+.pulse strong{display:block;margin-top:22px;font-size:80px}.pulse h1{font-size:clamp(40px,5vw,68px)}
+.pulse-chart{min-width:0;background:#191b18;color:#fffdf5;padding:22px;border-radius:18px}
+.bars button{font-size:12px;color:#deded6}.bars span{display:flex;align-items:end;width:100%;height:124px;border-radius:6px;background:repeating-linear-gradient(0deg,#373932 0 6px,transparent 6px 8px)}
+.bars i{width:100%;background:var(--signal)}.bars button:is(:hover,[aria-pressed=true]) span{outline:2px solid var(--signal)}
+.manual{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.manual section{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:16px;background:var(--signal)}
+.manual section p{max-width:29ch;font-weight:600}
+.manual button{height:clamp(170px,20vw,270px);border:0;padding:18px;align-items:start;justify-content:space-between;text-align:left}
+.manual button span,.manual button b{font:400 clamp(21px,2.2vw,34px)/1.15 var(--display);text-transform:uppercase;transform:skew(-6deg)}
+.manual button b{color:#fff;text-shadow:0 2px 6px #000}.manual button:hover img{transform:scale(1.09)}
+.notation .card h3{font:400 30px/1.25 var(--display);color:var(--accent)}
+.ex-list .ex.next{box-shadow:inset 4px 0 var(--signal);padding-left:12px}.ex-list .ex.done{box-shadow:inset 4px 0 var(--ok);padding-left:12px}
+@media(max-width:800px){
+.race,.pulse,.archive{grid-template-columns:1fr;gap:10px}.race-photo{min-height:195px}.race-photo,.race-week,.pulse,.archive-copy,.manual section{padding:20px}
+.race-week h2{font-size:30px}.week-list .week-day{grid-template-columns:54px minmax(0,1fr) 20px}.portrait{display:none}
+.week-list .week-day .d{width:50px;height:50px}
+.archive{gap:0}.archive-copy{padding-bottom:12px}.archive .search-box{margin-top:14px}.film{margin:8px 0 16px;transform:rotate(-3deg) scale(1.04)}.film img{height:112px}
+.pulse>div:first-child{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}.pulse strong{font-size:40px;grid-row:1;grid-column:2;margin:0}.pulse h1{font-size:32px}.pulse p{grid-column:1/-1;margin:0}
+.pulse-chart{padding:14px}.bars{gap:4px}.bars span{height:92px}.bars button{font-size:10px}.pulse output{font-size:13px}
+.manual{grid-template-columns:1fr 1fr}.manual section{display:block}.manual button{padding:14px;height:130px}.manual button:first-of-type{grid-column:1/-1}
+}
+@media(max-width:620px){.lib-card .frame{width:36%;flex:none}.lib-grid .lib-card .frame img{aspect-ratio:1.25}.frame i{font-size:11px;padding:3px}.lib-card b{font-size:16px}.ex-list .ex.next,.ex-list .ex.done{padding-left:6px;box-shadow:inset 0 2px var(--signal)}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 </head>
@@ -1794,7 +1846,7 @@ function renderToday() {
           <div class="thumb-wrap"><button class="ex-thumb" data-open="${it.id}" data-item="${i}" aria-label="How to do ${esc(e.name)}">${img(it.id)}</button>
             ${VIDEOS[it.id] ? `<button class="play" data-demo="${it.id}" data-item="${i}" aria-label="Watch a demo of ${esc(e.name)}" title="Watch demo">${PLAY}</button>` : ""}</div>
           <div class="ex-body">
-            <div class="ex-top">${it.g ? `<span class="chain" title="Superset: do these back to back">${esc(it.g)}</span>` : ""}<button class="ex-name" data-open="${it.id}" data-item="${i}">${esc(e.name)}</button>
+            <div class="ex-top"><span class="ordinal">${String(i+1).padStart(2,"0")}</span>${it.g ? `<span class="chain" title="Superset: do these back to back">${esc(it.g)}</span>` : ""}<button class="ex-name" data-open="${it.id}" data-item="${i}">${esc(e.name)}</button>
               ${done ? `<span class="pill ok">${ic("check")}Done</span>` : next ? `<span class="pill next"><span class="dot"></span>Up next</span>` : ""}</div>
             <p class="ex-rx"><span><b>${it.s}</b> sets</span><span><b>${esc(it.r)}</b></span>${it.star ? '<span class="pill hot" title="Use from the Push block (Phase 1) or Intensify block (Phase 2)">Intensity</span>' : ""}</p>
             ${it.n ? `<p class="ex-note">${esc(it.n)}</p>` : ""}
@@ -1920,18 +1972,14 @@ function renderWeek() {
   const P = PROGRAM[S.phase], blk = currentBlock();
   const lift = P.days.filter(d => !d.rest);
   $("#v-week").innerHTML = `
-    <div class="hero-card phase-hero">${photo(S.phase === 1 ? "upper" : "athletic")}
-      <h1>${esc(P.name)}</h1>
-      <p class="sub">${esc(P.range)}. ${esc(P.goal)}. ${esc(P.length)}. Saturday start, Friday off.</p>
-      <div class="stats-row" style="margin-bottom:0">
-        <div><b>${lift.length}</b><span>${ic("bolt")}lifting days</span></div>
-        <div><b>${lift.reduce((a, d) => a + d.items.length, 0)}</b><span>${ic("layers")}exercises a week</span></div>
-        <div><b>${lift.length}</b><span>${ic("moon")}night walks</span></div>
-      </div>
-    </div>
-    <div class="sec-head"><h2>This week</h2><span>Tap a day to open it</span></div>
-    <div class="week-list stagger">${P.days.map((d, i) => `<button class="week-day ${d.rest ? "is-rest" : ""} ${i === todayIdx() ? "is-today" : ""}" data-day="${i}" style="--i:${i}">
-      <span class="d"><small>${d.day}</small><b>${weekDate(i)}</b></span>
+    <div class="race">
+ <div class="race-photo">${photo(S.phase===1?'lower':'athletic')}<div><strong>Week ${blk.week}</strong><h1>${esc(blk.name)}</h1><p>${esc(P.name)} · Saturday to Friday</p></div></div>
+ <div class="race-week"><h2>${lift.reduce((a,d)=>a+d.items.reduce((n,x)=>n+x.s,0),0)} sets <small>planned</small></h2>
+ <div class="racks">${P.days.map((d,i)=>{const n=d.items.reduce((a,x)=>a+x.s,0);return `<button data-day="${i}" class="week-day rack" aria-label="${d.day}, ${esc(d.title)}, ${n} sets" aria-current="${i===todayIdx()?'date':'false'}"><b>${n||'Off'}</b><i style="height:${n?Math.round(92*n/Math.max(...lift.map(l=>l.items.reduce((a,x)=>a+x.s,0)))):3}px"></i>${d.day}</button>`}).join('')}</div></div></div>
+ <details class="brief"><summary>Phase ${S.phase} · ${esc(P.name)}</summary><p>${esc(P.range)}. ${esc(P.goal)}. ${esc(P.length)}.</p></details>
+ <div class="sec-head"><h2>Training split</h2><span>Choose a session</span></div>
+ <div class="week-list stagger">${P.days.map((d, i) => `<button class="week-day ${d.rest ? "is-rest" : ""} ${i === todayIdx() ? "is-today" : ""}" data-day="${i}" style="--i:${i}">
+      <span class="portrait">${photo(photoKey(d))}</span><span class="d"><small>${d.day}</small><b>${weekDate(i)}</b></span>
       <span><h3>${esc(d.title)}</h3><p>${esc(d.focus)}</p>
         <span class="meta-line"><span>${ic("clock")}${esc(d.mins)} min</span><span>${d.rest ? "Rest day" : d.items.length + " exercises"}</span><span>${ic("moon")}${esc(d.night)}</span></span></span>
       ${ic("right")}</button>`).join("")}</div>
@@ -1960,15 +2008,20 @@ function renderLibrary() {
   const list = EXERCISES.filter(e => (libGroup === "All" || e.group === libGroup) && (e.name + " " + e.muscles).toLowerCase().includes(libQ.toLowerCase()));
   const v = $("#v-library");
   if (!v.dataset.built) {
-    v.innerHTML = `<div class="page-title"><h1>Moves</h1><p>${EXERCISES.length} illustrated moves with video demos.</p></div>
-      <div class="lib-tools"><label class="search-box">${ic("search")}<input class="search" type="search" placeholder="Search a move or muscle" aria-label="Search moves"></label>
-      <div class="chips" role="group" aria-label="Filter by group">${groups.map(g => `<button class="chip" data-g="${g}">${g}</button>`).join("")}</div></div><div class="lib-grid"></div>`;
+    v.innerHTML = `<div class="archive">
+ <div class="archive-copy"><h1>Move atlas</h1><p>${EXERCISES.length} illustrated exercises · Video demos</p>
+ <label class="search-box">${ic("search")}<input class="search" type="search" placeholder="Search a move or muscle" aria-label="Search moves"></label></div>
+ <div class="film" aria-hidden="true"></div></div><div class="lib-tools">
+ <div class="chips" role="group" aria-label="Filter by group">${groups.map(g => `<button class="chip" data-g="${g}">${g}</button>`).join("")}</div></div><div class="hits" role="status"></div><div class="lib-grid"></div>`;
     $(".search", v).oninput = (ev) => { libQ = ev.target.value; renderLibrary(); };
     v.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { libGroup = b.dataset.g; renderLibrary(); });
     v.dataset.built = 1;
   }
   v.querySelectorAll("[data-g]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.g === libGroup)));
-  $(".lib-grid", v).innerHTML = list.length ? list.map(e => `<button class="card lib-card" data-open="${e.id}">${img(e.id)}<div><b>${esc(e.name)}</b><small>${esc(e.muscles)}</small><span class="grp">${esc(e.group)}${VIDEOS[e.id] ? " · video demo" : ""}</span></div></button>`).join("")
+  const feature=list[0];
+  $(".film",v).innerHTML=feature?img(feature.id):"";
+  $(".hits",v).textContent=libGroup+" / "+list.length+" "+(list.length===1?"move":"moves");
+  $(".lib-grid", v).innerHTML = list.length ? list.map((e,i) => `<button class="card lib-card" data-open="${e.id}"><span class="frame">${img(e.id)}<i>${String(i+1).padStart(2,"0")}</i></span><div><b>${esc(e.name)}</b><small>${esc(e.muscles)}</small><span class="grp">${esc(e.group)}${VIDEOS[e.id] ? " · video demo" : ""}</span></div></button>`).join("")
     : `<p class="muted">No move matches “${esc(libQ)}”. Try a muscle, like “glutes”.</p>`;
   $(".lib-grid", v).querySelectorAll("[data-open]").forEach(b => b.onclick = () => openSheet(b.dataset.open));
 }
@@ -2004,6 +2057,20 @@ function chartSVG(list) {
     <path d="${line}L${X(pts.at(-1).d).toFixed(1)},${H - pad}L${X(pts[0].d).toFixed(1)},${H - pad}Z" fill="var(--accent)" opacity=".12"/><path d="${line}" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
     ${pts.map(p => `<circle cx="${X(p.d)}" cy="${Y(p.v)}" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="2"><title>${p.d}: ${p.v} kg</title></circle>`).join("")}</svg>`;
 }
+function activityStrip(){
+ const tally={}
+ for(const [k,n] of Object.entries(S.done)){
+  if(n&&k.includes('|p')) tally[k.slice(0,10)]=(tally[k.slice(0,10)]||0)+Number(n)
+ }
+ const days=Array.from({length:14},(_,i)=>{
+  const t=new Date(todayISO()+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+i-13)
+  const date=t.toISOString().slice(0,10)
+  return {date,n:tally[date]||0}
+ })
+ const max=Math.max(1,...days.map(x=>x.n))
+ return `<section class="pulse"><div><h1>Training log</h1><p>Last 14 days · Both phases</p><strong>${days.reduce((a,x)=>a+x.n,0)} <small>sets</small></strong></div>
+ <div class="pulse-chart"><output id="readout">${days.filter(x=>x.n).length} active days · Select a date for details</output><div class="bars">${days.map(({date,n})=>`<button data-log="${date}" aria-label="${date}, ${n} sets" data-count="${n}"><span><i style="height:${n?Math.max(6,n/max*100):0}%"></i></span>${date.slice(-2)}</button>`).join('')}</div></div></section>`
+}
 function renderProgress() {
   const w = S.weights, last = w.length ? w.slice().sort((a,b)=>b.d.localeCompare(a.d))[0] : null;
   const a7 = last ? avg7(w, last.d) : null, r = rate(w);
@@ -2014,6 +2081,8 @@ function renderProgress() {
       : (r > -0.3 ? "Slower than target" : r < -0.7 ? "Faster than target: eat a little more" : "On target"));
   const v = $("#v-progress");
   v.innerHTML = `
+    ${activityStrip()}${logbook()}
+    <div class="sec-head"><h2>Weight trend</h2></div>
     <div class="hero-card journey">
       <div>
         <h1 class="big">${(startKg - nowKg).toFixed(1)}<small>kg down</small></h1>
@@ -2040,7 +2109,11 @@ function renderProgress() {
     ${S.phase === 1 ? gateHTML() : ""}
     <div class="sec-head"><h2>Milestones</h2></div>
     <div class="miles">${MILESTONES.map(m => `<div class="mile"><b>${esc(m[0])}</b><p>${esc(m[1])}</p></div>`).join("")}</div>`;
-  v.insertAdjacentHTML("afterbegin",logbook());
+
+  v.querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>{
+   v.querySelectorAll('[data-log]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+   $('#readout').textContent=new Date(b.dataset.log+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'})+' · '+b.dataset.count+' sets logged'
+  })
   const addTo = (arr, f) => { const d = f.d.value, val = parseFloat(f.v.value); if (!d || isNaN(val)) return; const i = arr.findIndex(x => x.d === d); i >= 0 ? arr[i].v = val : arr.push({ d, v: val }); save(); renderProgress(); };
   $("#wform").onsubmit = (ev) => { ev.preventDefault(); addTo(S.weights, ev.target); };
   $("#cform").onsubmit = (ev) => { ev.preventDefault(); addTo(S.waist, ev.target); };
@@ -2054,8 +2127,9 @@ function renderProgress() {
 function renderGuide() {
   const P = PROGRAM[S.phase], W = WALK[S.phase];
   $("#v-guide").innerHTML = `
-    <div class="page-title"><h1>Guide</h1><p>How to read a session, what to eat, how to walk, and the research behind every choice.</p></div>
-    <div class="safety"><h2>${art("safety", "warn")}Before you start</h2><ul>${SAFETY.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
+    <div class="manual"><section><h1>Field guide</h1><p>Training, recovery and the evidence behind the plan.</p></section>
+ ${['Training','Food','Night walk','Tips','Research'].map((name,i)=>`<button data-chapter="${i}">${photo(['upper','food','walk','recovery','athletic'][i])}<b>0${i+1}</b><span>${name} ↘</span></button>`).join('')}</div>
+ <div class="safety"><h2>${art("safety", "warn")}Before you start</h2><ul>${SAFETY.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
     <div class="sec-head"><h2>How to read a session</h2></div>
     <div class="notation">
       <div class="card"><h3>4 × 15–20</h3><p>4 sets. When every set reaches 20 with good form, make the move harder next time.</p></div>
@@ -2077,6 +2151,11 @@ function renderGuide() {
     <div class="sec-head"><h2>The research</h2><span>${Object.keys(SOURCES).length} sources</span></div>
     <div class="research">${RESEARCH.map(r => `<article class="card"><h3>${esc(r.t)}</h3><p>${esc(r.b)}</p><span class="cite">${r.s.map(n => `<a href="${SOURCES[n][1]}" target="_blank" rel="noopener" title="${esc(SOURCES[n][0])}">[${n}]</a>`).join("")}</span></article>`).join("")}</div>
     <details class="fold sources-fold" style="margin-top:12px"><summary><span class="t"><b>All sources</b><small>${Object.keys(SOURCES).length} studies and reviews</small></span>${ic("chev", "i chev")}</summary><ol class="sources">${Object.entries(SOURCES).map(([n, s]) => `<li value="${n}"><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")}</ol></details>`;
+ const guide=$("#v-guide")
+ const heads=guide.querySelectorAll('.sec-head')
+ guide.querySelectorAll('[data-chapter]').forEach(b=>b.onclick=()=>{
+ const head=heads[+b.dataset.chapter];head.tabIndex=-1;head.focus({preventScroll:true});head.scrollIntoView({block:'start'})
+ })
 }
 
 /* ---------- Router ---------- */
