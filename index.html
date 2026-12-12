@@ -555,6 +555,49 @@ body[data-phase="2"]{--accent:#244ed1;--signal:#96bbff}
 .sheetlog details summary{cursor:pointer;padding:10px 0;font-weight:600}
 @media(max-width:959px){.sheetlog details .volume{display:grid}.sheetlog p{margin-bottom:0}}
 @media(max-width:350px){.brand span.name{font-size:16px}}
+body{--signal:#ff6329;--r-xl:24px;--r-lg:18px;--r-md:14px;--r-sm:10px}
+.brand .name,.cover h1,.sec-head h2,.score h2,.page-title h1,#player h2,.ledger h2{transform:skew(-8deg);transform-origin:left bottom}
+.brand-mark{transform:rotate(24deg) scaleX(.78);box-shadow:-4px 2px #9f2c00}
+.phase-switch,.phase-switch button,.cta button,#player button,.days button{border-radius:99px}
+.days{gap:6px;margin:16px 0}.days button{min-height:50px}
+.days button[aria-pressed=true]{background:var(--signal)}
+.days button[aria-pressed=true] :is(small,b){color:#101011}
+.spread{gap:16px;grid-template-columns:minmax(0,2.3fr) minmax(260px,1fr)}
+.cover{background:linear-gradient(133deg,#faf8ed,#d3d0c5);color:#161614;border-radius:26px;align-items:center;min-height:400px}
+.cover:after{background:repeating-linear-gradient(90deg,#16161628 0 1px,transparent 1px 8px);height:12px;top:auto;bottom:0}
+.rotor{position:absolute;width:74%;right:-19%;top:50%;transform:translateY(-50%);filter:drop-shadow(-12px 29px 13px #45100050);z-index:-1}
+body[data-phase="2"] .rotor{filter:hue-rotate(210deg) drop-shadow(-12px 29px 13px #080f3b44)}
+.cover-copy{padding:34px}.cover h1{font-size:clamp(68px,7.7vw,117px);letter-spacing:-.03em;max-width:60%}
+.cover h1.long{font-size:clamp(44px,5.3vw,74px)}
+.cover p{font-weight:700;max-width:54%;line-height:1.2}.spec{color:#41403b;font-weight:600;font-size:14px}
+.edition{font-weight:700;margin-bottom:30px}.cta .action{background:#171715;color:white}.cta #warm{background:#fff;color:#171715}
+.sheetlog{padding:24px;border:none;background:var(--card);border-radius:26px}.segments{height:12px;transform:skew(-10deg)}.segments b{background:var(--signal)}
+.score strong{color:var(--accent)}.volume span,.volume i{border-radius:4px}.volume{border:0}
+details.prep{margin-top:16px;border-radius:20px}.ex .set{border-radius:50%}.ex.next{border-top:0}.ex-list{background:var(--card);padding:0 20px;border-radius:20px}
+@media(max-width:959px){
+.spread{grid-template-columns:1fr;gap:12px}.cover{min-height:320px}.sheetlog{padding:16px 20px;border-radius:20px}.sheetlog p{margin-top:0;font-size:13px}.sheetlog details{margin-top:6px}.sheetlog details summary{font-size:14px;padding:4px 0}
+.days{margin:10px 0;gap:3px}.nav .wrap{background:var(--card)}.nav{background:var(--card)}
+}
+@media(max-width:620px){
+.cover-copy{padding:24px 18px}.rotor{width:86%;right:-33%;top:35%}.cover h1{font-size:clamp(44px,13vw,76px)}.cover h1.long{font-size:9vw}.cover p{font-size:16px;min-height:40px}
+.edition{margin-bottom:26px;font-size:12px}.edition i{width:17px;margin-right:6px}.spec{margin-top:22px;font-size:13px}.cta{margin-top:14px;gap:8px}.cta button{flex:auto;font-size:14px;padding:10px}.cover{min-height:0;border-radius:21px}
+.ex-list{padding:0 12px}.sheetlog details{margin:0}.sheetlog p{float:right;line-height:29px}details.prep{margin-top:12px}
+}
+
+.cover{container-type:inline-size}
+.cover h1{font-size:min(13cqw,108px);max-width:52%}
+.cover h1.long,.cover h1.medium{font-size:9.5cqw}
+.cover p,.spec{max-width:50%}
+@media(max-width:620px){
+ .rotor{top:79px;width:min(86%,295px);right:auto;left:48%}
+ .cover h1{font-size:14cqw}.cover h1.long,.cover h1.medium{font-size:10.5cqw}
+ .spec{max-width:none;margin-top:0}.cover p{margin-bottom:10px}
+ .cover-copy:has(.spec) .spec{position:absolute;bottom:89px}
+ .cover-copy:has(.spec) .cta{margin-top:46px}
+ .cover-copy:has(.spec){min-height:307px;display:flex;flex-direction:column}
+ .cover-copy:has(.spec) p{flex:1}
+ .sheetlog p{float:none;line-height:1.5}.sheetlog details{margin-top:4px}
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 </head>
@@ -1634,6 +1677,30 @@ function bindVolumes(root){
  root.querySelectorAll('[data-muscle]').forEach(b=>b.onclick=()=>{libGroup=b.dataset.muscle;libQ='';$('#v-library').removeAttribute('data-built');location.hash='library'})
 }
 
+function rotor(day,count,total){
+ const stops=(...cs)=>cs.map((c,i)=>`<stop offset="${i/(cs.length-1)}" stop-color="${c}"/>`).join('')
+ const disk=(r,f,w=0,c='none')=>`<circle r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`
+ const pct=total?count/total:0
+ return `<svg class="rotor" viewBox="-255 -255 510 510" aria-hidden="true">
+ <defs>
+ <linearGradient id="rubber" x2=".66" y2="1">${stops('#ffa45b','#ff6423','#ff4907','#d12b00','#891700')}</linearGradient>
+ <linearGradient id="lip" x2=".38" y2="1">${stops('#ffe2ac','#ff8b48','#cc2d00','#5b1000','#ff7030')}</linearGradient>
+ <linearGradient id="steel" x2=".81" y2=".56">${stops('#18191b','#eee','#73777a','#fff','#aaa','#363436','#fff','#585453')}</linearGradient>
+ <path id="arc" d="M-145 0 A145 145 0 0 1 145 0"/>
+ </defs>
+ <g transform="rotate(28) scale(.82 1)">
+ ${Array.from({length:23},(_,i)=>`<g transform="translate(${i*2-46} 0)">${disk(214,i%6===0?'#571000':'#972000')}</g>`).join('')}
+ ${disk(214,'url(#rubber)',4,'url(#lip)')}
+ ${[207,202,192,187,121,115,103,96,89,82,75,68].map(r=>disk(r,'none',r===187||r===115?6:2,'url(#lip)')).join('')}
+ <g transform="rotate(${-28+pct*360})">
+ ${[0,180].map(n=>`<g transform="rotate(${n})" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle">
+ <text fill="#261812" font-size="34" letter-spacing="2"><textPath href="#arc" startOffset="50%">PLATE BY PLATE</textPath></text>
+ <g transform="rotate(${n} 151 0)"><text x="151" y="7" fill="#291710" font-size="42">0${day+1}</text>
+ <text x="151" y="25" fill="#291710" font-size="14" letter-spacing="2">DAY</text></g></g>`).join('')}
+ </g>
+ ${disk(58,'#53180d',6,'#ff8844')+disk(53,'url(#steel)',2,'#211410')+disk(38,'#19191c',3,'#555')+disk(33,'#090909',2,'url(#steel)')}
+ </g></svg>`
+}
 function renderToday() {
   const P = PROGRAM[S.phase], D = P.days[dayIdx], blk = currentBlock();
   const total = D.items.length, finished = D.items.filter((it, i) => setsDone(i) >= it.s).length;
@@ -1654,17 +1721,18 @@ function renderToday() {
       ${P.days.map((d, i) => `<button data-day="${i}" aria-pressed="${i === dayIdx}" class="${i === todayIdx() ? "is-today" : ""} ${d.rest ? "is-rest" : ""}" aria-label="${d.day}, ${esc(d.title)}"><small>${d.day}</small><b>${weekDate(i)}</b><i></i></button>`).join("")}
     </div>
     <div class="spread">
-      <section class="cover">${photo(photoKey(D))}
+      <section class="cover">
+        ${rotor(dayIdx,setsIn,sets)}
         <div class="cover-copy">
         <div class="edition"><i></i>${isToday?"Today":D.day} &nbsp; / &nbsp; Week ${blk.week}</div>
-        <h1>${esc(D.title)}</h1><p>${esc(D.focus)}</p>
+        <h1 class="${D.title.length>9?"long":D.title.length>=8?"medium":""}">${esc(D.title)}</h1><p>${esc(D.focus)}</p>
         ${D.rest?'<b>Friday off</b>':`<div class="spec">${total} exercises &nbsp; · &nbsp; ${sets} sets &nbsp; · &nbsp; ${esc(D.mins)} min</div>
         <div class="cta"><button class="action" id="go">${goLabel} &nbsp; →</button><button id="warm">Warm-up</button></div>`}
         </div>
       </section>
       <aside class="sheetlog">
       ${D.rest?'<h2>Rest day</h2><p>Take the day off. Choose a stretch below if it feels good.</p>':`
-      <div class="score"><h2>Session</h2><strong>${Math.round(100*setsIn/sets)}%</strong></div>
+      <div class="score"><h2>Progress</h2><strong>${Math.round(100*setsIn/sets)}%</strong></div>
       <div class="segments" aria-hidden="true">${D.items.map((it,i)=>'<i style="flex:'+it.s+'"><b style="width:'+100*Math.min(1,setsDone(i)/it.s)+'%"></b></i>').join('')}</div>
       <p>${setsIn} of ${sets} sets · ${esc(blk.name)}</p>
       <details ${innerWidth>=960?"open":""}><summary>Sets by focus</summary>${groups(D.items)}</details>`}
@@ -1676,8 +1744,8 @@ function renderToday() {
       ${moveList(RECOVERY)}
       <a class="btn accent" href="#progress" style="margin-top:14px">${ic("scale")}Log this week's weight</a></div>`;
   } else {
-    html += `<div class="sec-head"><h2>Warm-up</h2><span>Do this first</span></div>
-      <details class="fold"><summary><span class="ico">${art("warmup", "fire")}</span><span class="t"><b>10-minute warm-up</b><small>${WARMUP.length} moves · treadmill, mobility, ramp-up</small></span>${ic("chev", "i chev")}</summary>${moveList(WARMUP)}</details>
+    html += `
+      <details class="fold prep"><summary><span class="ico">${art("warmup", "fire")}</span><span class="t"><b>10-minute warm-up</b><small>${WARMUP.length} moves · treadmill, mobility, ramp-up</small></span>${ic("chev", "i chev")}</summary>${moveList(WARMUP)}</details>
       <div class="sec-head"><h2>Today's plan</h2><span>${finished} of ${total} done</span></div>
       <div class="ex-list stagger">
       ${D.items.map((it, i) => { const e = EX[it.id], d = setsDone(i), done = d >= it.s, next = i === nextIdx;
