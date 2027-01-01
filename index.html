@@ -910,6 +910,71 @@ dialog.sheet[open]{transform:none}
 .notation{gap:0}.notation .card{display:grid;grid-template-columns:112px 1fr;gap:14px;padding:14px 0;align-items:start}
 .notation .card h3{font-size:20px;margin:0}
 }
+
+/* ---------- Food ---------- */
+.btn.accent:hover{opacity:1}/* fading it drops the label under 4.5:1 */
+.nav .wrap{grid-template-columns:repeat(6,1fr)}
+@media(min-width:960px){.nav{width:480px}.nav .wrap{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:350px){.nav .wrap{padding:0 2px}.nav a{font-size:11px}}
+.fuel{display:flex;align-items:center;gap:14px;margin-top:12px;padding:12px 18px;min-height:64px;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none}
+.fuel .i{width:24px;height:24px;color:var(--accent)}.fuel div{flex:1;min-width:0}.fuel b{display:block;font-size:17px;line-height:1.3}.fuel small{font-size:14px;color:var(--muted)}
+.fuel em{font-style:normal;font-weight:700;font-size:15px;color:var(--accent);white-space:nowrap}
+.fuel-hero{display:grid;grid-template-columns:auto 1fr;gap:20px 32px;align-items:center;padding:24px;border-radius:26px;background:var(--card)}
+.dial{position:relative;display:grid;place-items:center;width:172px;height:172px}
+.dial>svg{position:absolute;inset:0;width:100%;height:100%}
+.dial p{display:grid;justify-items:center;text-align:center;line-height:1.15}
+.dial b{font-size:38px;font-weight:700;letter-spacing:-.04em;line-height:1}.dial small{font-size:13px;font-weight:600;color:var(--muted);margin-top:4px}
+.fuel-side{display:grid;gap:14px;min-width:0}
+.macro{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px;font-weight:600}.macro span:last-of-type{color:var(--muted)}
+.macro i{grid-column:1/-1;height:8px;border-radius:8px;background:var(--sunk);overflow:hidden}.macro u{display:block;height:100%;border-radius:8px;background:var(--accent)}
+.two{display:flex;gap:20px;font-size:15px;color:var(--muted)}.two b{color:var(--ink)}
+.feed{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin-top:12px}
+.feed .btn{min-height:56px;padding:8px 14px;font-weight:700}.feed .btn:not(.accent){background:var(--card);color:var(--ink)}
+.fbars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;position:relative}
+.fbars button{display:grid;gap:6px;justify-items:center;border:0;background:none;padding:6px 0;min-height:44px;font-size:13px;font-weight:600;color:var(--muted);border-radius:12px}
+.fbars button span{position:relative;display:flex;align-items:end;justify-content:center;width:100%;height:96px}
+.fbars button i{width:min(28px,70%);border-radius:4px 4px 0 0;background:var(--accent)}
+.fbars button span::after{content:"";position:absolute;inset:auto 0 var(--goal);border-top:1.5px dashed var(--muted)}
+.fbars.nogoal button span::after{display:none}
+.fbars button[aria-pressed=true]{background:var(--sunk);color:var(--ink)}
+.meals{display:grid;gap:8px}
+.meal{display:flex;align-items:center;background:var(--card);border-radius:18px;padding-right:6px}
+.meal .open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;padding:14px 8px 14px 18px;min-height:64px}
+.meal .open span{flex:1;min-width:0}.meal b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.meal small{display:block;font-size:14px;color:var(--muted);line-height:1.4}
+.meal strong{font-size:17px;white-space:nowrap}.meal>button:last-child{border:0;background:none;width:44px;height:44px;color:var(--muted);display:grid;place-items:center;flex:none}
+.again{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:4px 20px;scrollbar-width:none}.again .chip{flex:none;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.fset{padding:4px 20px}.fset>div{display:flex;align-items:center;gap:12px;padding:12px 0}.fset>div+div{border-top:1px solid var(--line)}.fset>div{flex-wrap:wrap}.fset p{flex:1 1 130px;min-width:0;max-width:none}.fset b{display:block}.fset span{display:flex;gap:8px}.fset small{font-size:14px;color:var(--muted);display:block;line-height:1.4}
+.fset button{border:0;border-radius:99px;min-height:44px;padding:0 16px;background:var(--sunk);font-weight:600;flex:none}
+/* Food sheets */
+.fs{display:grid;gap:16px}.fs>*{min-width:0}
+.fs label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--muted)}
+.fs :is(input,textarea){width:100%;min-width:0;border:0;border-radius:var(--r-sm);background:var(--sunk);padding:13px 16px;font:600 16px/1.4 var(--font);color:var(--ink)}
+.fs textarea{resize:vertical;min-height:88px;font-weight:500}
+.fs :is(input,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:0}
+.fs .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fs .shot{width:100%;max-height:min(26dvh,280px);object-fit:cover;border-radius:16px;display:block}
+.fs .err{padding:14px 16px;border-radius:14px;background:var(--red-soft);color:var(--red);font-weight:600}
+.fs .hintline{font-size:14px;color:var(--muted)}
+.wait{display:grid;justify-items:center;gap:14px;text-align:center;padding:12px 0}
+.wait::before{content:"";width:44px;height:44px;border-radius:50%;border:5px solid var(--sunk);border-top-color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){.wait::before{animation:fspin .9s linear infinite}@keyframes fspin{to{transform:rotate(1turn)}}}
+.sum{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 16px}.sum b{font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1.05}.sum b small{font-size:18px;letter-spacing:0}
+.sum p{font-size:15px;color:var(--muted)}
+.parts{list-style:none;margin:0;padding:0}.parts li{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 104px 44px;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.parts b{line-height:1.3;overflow-wrap:anywhere}.parts small{display:block;font-weight:500;font-size:14px;color:var(--muted)}
+.parts label{position:relative;display:block}.parts input{padding-right:30px;text-align:right;appearance:textfield}.parts input::-webkit-inner-spin-button{display:none}.parts label i{position:absolute;right:12px;top:50%;translate:0 -50%;font-style:normal}
+.parts button{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;color:var(--muted)}
+.guess{padding:14px 18px;border-radius:14px;background:var(--sunk);font-size:15px}.guess ul{margin:6px 0 0;padding-left:18px}
+.fixit{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.fs .bar{position:sticky;bottom:0;margin:0 -20px -24px;padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:var(--card);display:grid}
+.fs .bar .btn{min-height:56px;font-size:17px;font-weight:700}
+@media(max-width:620px){
+.fuel-hero{padding:18px;gap:16px}.dial{width:132px;height:132px}.dial b{font-size:30px}.fuel-hero{grid-template-columns:132px minmax(0,1fr)}
+.two{flex-wrap:wrap;gap:2px 14px;font-size:14px}
+.feed{grid-template-columns:repeat(3,minmax(0,1fr))}.feed .btn{padding-inline:6px}.feed .accent{grid-column:1/-1;font-size:17px}
+.again{margin-inline:-16px;padding-inline:16px}
+}
+@media(max-width:350px){.fuel-hero{grid-template-columns:1fr;justify-items:center}.fuel-side{width:100%}}
 </style>
 </head>
 <body data-phase="1">
@@ -927,6 +992,7 @@ dialog.sheet[open]{transform:none}
 <main class="wrap">
   <section id="v-today" class="view" aria-label="Today"></section>
   <section id="v-week" class="view" aria-label="Week"></section>
+  <section id="v-food" class="view" aria-label="Food"></section>
   <section id="v-library" class="view" aria-label="Exercise library"></section>
   <section id="v-progress" class="view" aria-label="Progress"></section>
   <section id="v-guide" class="view" aria-label="Guide"></section>
@@ -937,6 +1003,7 @@ dialog.sheet[open]{transform:none}
     <a href="#week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Week</a>
     <a href="#library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Moves</a>
     <a href="#today" class="fab" aria-label="Today"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><span class="lbl">Today</span></a>
+    <a href="#food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-5.5 8.3V21h-7v-1.7A9 9 0 0 1 3 11z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4" stroke-linecap="round"/></svg>Food</a>
     <a href="#progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/></svg>Progress</a>
     <a href="#guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg>Guide</a>
   </div>
@@ -944,6 +1011,8 @@ dialog.sheet[open]{transform:none}
 
 <dialog id="player" aria-label="Guided workout"></dialog>
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
+
+<input type="file" id="photo" accept="image/*" hidden>
 
 <div class="timer" id="timer" role="timer" aria-label="Rest timer">
   <span id="timer-l">Rest</span><b id="timer-n">0:00</b><!-- taste-skill-ignore: clock -->
@@ -2079,7 +2148,7 @@ function renderToday() {
       <p>${setsIn} of ${sets} sets · ${esc(blk.name)}</p>
       <details ${keepFocus ?? innerWidth>=960?"open":""}><summary>Sets by focus</summary>${groups(D.items)}</details>`}
       </aside>
-    </div>`;
+    </div>${isToday ? fuelCard() : ""}`;
   if (D.rest) {
     html += `<div class="sec-head"><h2>Easy stretches</h2><span>All optional</span></div>
       <div class="card rest-list"><div class="rest-head"><span class="ico">${art("recovery", "moon")}</span><p class="muted">No lifting today. Pick a stretch if it feels good, then do your weekly check-in.</p></div>
@@ -2492,9 +2561,252 @@ function spyGuide(){
 let spyFrame
 addEventListener('scroll',()=>{spyFrame??=requestAnimationFrame(()=>{spyFrame=null;spyGuide()})},{passive:true})
 
+/* ---------- Food ----------
+   Meals live in S.food[date] = [{ id, n, items: [{ n, g, k, p, c, f }], lo, hi, src }]. lo and hi are ratios of the total.
+   Claude Haiku only proposes the foods, grams and numbers; every total and edit is worked out here.
+   The API key sits under its own storage key, never inside S, and is sent only to Anthropic. Photos are never stored. */
+const KEY_AI = "plate-by-plate-claude-key", FOOD_MODEL = "claude-haiku-5-5";
+const aiKey = () => localStorage.getItem(KEY_AI) || "";
+const GOAL0 = { 1: { k: 3000, p: 190 }, 2: { k: 0, p: 200 } }; // the plan gives Phase 2 as "maintenance minus 300-500", so there is no number to assume
+const goal = () => S.goals?.[S.phase] || GOAL0[S.phase];
+ICONS.cam = '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>';
+ICONS.bowl = '<path d="M3 11h18a9 9 0 0 1-5.5 8.3V21h-7v-1.7A9 9 0 0 1 3 11z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>';
+let foodDay = null; // null follows today, even past midnight
+const fDay = () => foodDay || todayISO();
+const meals = d => S.food?.[d] || [];
+const sum = items => items.reduce((a, x) => ({ k: a.k + x.k, p: a.p + x.p, c: a.c + x.c, f: a.f + x.f }), { k: 0, p: 0, c: 0, f: 0 });
+const daySum = d => sum(meals(d).flatMap(m => m.items));
+const n0 = x => Math.round(x).toLocaleString("en-GB");
+const shiftDay = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const dayName = d => d === todayISO() ? "today" : fmtDate(d);
+function putMeals(d, list) { (S.food ??= {})[d] = list; if (!list.length) delete S.food[d]; save(); if (player.open) return; render();
+  if (document.activeElement === document.body) $("#v-food.on #f-cam")?.focus({ preventScroll: true }); }
+
+function fuelCard() {
+  const t = daySum(todayISO()), g = goal();
+  return `<a class="fuel" href="#food">${ic("bowl")}<div><b>${n0(t.k)}${g.k ? ` of ${n0(g.k)}` : ""} kcal</b><small>${n0(t.p)} of ${g.p} g protein today</small></div><em>${t.k ? "Open food" : "Log food"}</em></a>`;
+}
+
+function renderFood() {
+  const d = fDay(), today = todayISO(), list = meals(d), t = daySum(d), g = goal(), v = $("#v-food");
+  const left = g.k - t.k, week = Array.from({ length: 7 }, (_, i) => shiftDay(today, i - 6)), totals = week.map(x => daySum(x).k);
+  const logged = totals.filter(Boolean), top = Math.max(g.k * 1.15, ...totals, 1), seen = new Set(), again = [];
+  for (const day of Object.keys(S.food || {}).sort().reverse()) for (const m of meals(day).slice().reverse())
+    if (again.length < 8 && !seen.has(m.n.toLowerCase())) { seen.add(m.n.toLowerCase()); again.push(m); }
+  v.innerHTML = `
+    <div class="page-title"><h1>Food</h1><p>${d === today ? "Today, " : ""}${fmtDate(d, { weekday: "long", day: "numeric", month: "long" })}</p></div>
+    <div class="fuel-hero">
+      <div class="dial">${ring(g.k ? Math.min(1, t.k / g.k) : 0, 172, 14, "var(--accent)", "var(--sunk)")}<p>${g.k ? `<b>${n0(Math.abs(left))}</b><small>kcal ${left < 0 ? "over" : "left"}</small>` : `<b>${n0(t.k)}</b><small>kcal eaten</small>`}</p></div>
+      <div class="fuel-side">
+        ${g.k ? `<div class="macro"><span>Eaten</span><span>${n0(t.k)} of ${n0(g.k)}</span></div>` : `<p class="muted">Set a Phase 2 target below to see what's left.</p>`}
+        <div class="macro"><span>Protein</span><span>${n0(t.p)} of ${g.p} g</span><i aria-hidden="true"><u style="width:${Math.min(100, 100 * t.p / g.p)}%"></u></i></div>
+        <div class="two"><span>Carbs <b>${n0(t.c)} g</b></span><span>Fat <b>${n0(t.f)} g</b></span></div>
+      </div>
+    </div>
+    <div class="feed"><button class="btn accent" id="f-cam">${ic("cam")}Scan food</button><button class="btn" id="f-pic">Pick photo</button><button class="btn" id="f-say">Describe</button><button class="btn" id="f-hand">Type in</button></div>
+    <div class="sec-head"><h2>Meals</h2><span>${list.length ? plural(list.length, "meal") : ""}</span></div>
+    <div class="meals">${list.map(m => { const s = sum(m.items); return `<div class="meal"><button class="open" data-meal="${m.id}"><span><b>${esc(m.n)}</b><small>${n0(s.p)}&nbsp;g&nbsp;protein · ${n0(s.c)}&nbsp;g&nbsp;carbs · ${n0(s.f)}&nbsp;g&nbsp;fat</small></span><strong>${n0(s.k)} kcal</strong></button><button data-del="${m.id}" aria-label="Delete ${esc(m.n)}">${ic("x")}</button></div>`; }).join("") || `<div class="card empty"><h3>Nothing logged ${d === today ? "yet today" : "this day"}</h3><p>Scan your plate or a nutrition label, describe the meal, or type the numbers in.</p></div>`}</div>
+    ${again.length ? `<div class="sec-head"><h2>Log again</h2></div><div class="again" role="group" aria-label="Log a recent meal again">${again.map((m, i) => `<button class="chip" data-again="${i}">${esc(m.n)} · ${n0(sum(m.items).k)}</button>`).join("")}</div>` : ""}
+    <div class="sec-head"><h2>Last 7 days</h2><span>${logged.length ? `${n0(logged.reduce((a, b) => a + b, 0) / logged.length)} kcal a day` : ""}</span></div>
+    <div class="card log-card"><div class="fbars ${g.k ? "" : "nogoal"}" style="--goal:${100 * g.k / top}%" role="group" aria-label="Calories by day">${week.map((x, i) => `<button data-fday="${x}" aria-pressed="${x === d}" aria-label="${fmtDate(x)}, ${totals[i] ? n0(totals[i]) + " kcal" : "nothing logged"}"><span><i style="height:${100 * totals[i] / top}%"></i></span>${x === today ? "Today" : fmtDate(x, { weekday: "short" })}</button>`).join("")}</div><p class="muted" style="font-size:14px">${g.k ? `The dashed line is your ${n0(g.k)} kcal target. ` : ""}${logged.length ? `The average covers the ${plural(logged.length, "day")} you logged. ` : ""}Tap a day to see or add its meals.</p></div>
+    <div class="sec-head"><h2>Settings</h2></div>
+    <div class="card fset"><div><p><b>Phase ${S.phase} target</b><small>${g.k ? `${n0(g.k)} kcal` : "No calorie target yet"} · ${g.p} g protein</small></p><button id="f-goal">Change</button></div>
+      <div><p><b>Claude key</b><small>${aiKey() ? `Saved in this browser, ending ${esc(aiKey().slice(-4))}` : "Needed for scanning and describing meals"}</small></p><span>${aiKey() ? `<button id="f-unkey">Remove</button>` : ""}<button id="f-key">${aiKey() ? "Change" : "Add key"}</button></span></div></div>`;
+  const on = (id, f) => { const b = $(id, v); if (b) b.onclick = f; };
+  on("#f-cam", () => pickPhoto(true)); on("#f-pic", () => pickPhoto(false)); on("#f-say", () => needKey(describe)); on("#f-hand", () => typeIn());
+  on("#f-goal", goalSheet); on("#f-key", () => keySheet());
+  on("#f-unkey", () => { localStorage.removeItem(KEY_AI); renderFood(); $("#f-key").focus({ preventScroll: true }); toast("Key removed from this browser"); });
+  v.querySelectorAll("[data-fday]").forEach(b => b.onclick = () => { foodDay = b.dataset.fday === todayISO() ? null : b.dataset.fday; renderFood(); $(`[data-fday="${b.dataset.fday}"]`, v).focus({ preventScroll: true }); say(`Showing ${dayName(fDay())}`); });
+  v.querySelectorAll("[data-again]").forEach(b => b.onclick = () => addMeal({ ...structuredClone(again[+b.dataset.again]), id: null }));
+  v.querySelectorAll("[data-meal]").forEach(b => b.onclick = () => { const m = meals(d).find(x => x.id === b.dataset.meal); m.src === "hand" ? typeIn(m, d) : review({ ...structuredClone(m), day: d }); });
+  v.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    const i = meals(d).findIndex(x => x.id === b.dataset.del), gone = meals(d)[i];
+    putMeals(d, meals(d).filter(x => x !== gone)); $("#f-cam").focus({ preventScroll: true });
+    toast(`${gone.n} deleted`, "Undo", () => { const l = meals(d).slice(); l.splice(i, 0, gone); putMeals(d, l); });
+  });
+}
+
+/* Saves a new meal, or replaces the one being edited. */
+function addMeal({ id, day, n, items, lo, hi, src }) {
+  const d = day || fDay(), old = id && meals(d).find(x => x.id === id);
+  const m = { id: id || Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n, items, lo, hi, src };
+  putMeals(d, old ? meals(d).map(x => x === old ? m : x) : [...meals(d), m]);
+  toast(`${n} ${old ? "updated" : "added"}: ${n0(sum(items).k)} kcal`, "Undo", () => putMeals(d, old ? meals(d).map(x => x.id === m.id ? old : x) : meals(d).filter(x => x.id !== m.id)));
+}
+
+/* One sheet for every food step. onClose runs only when the person closes it, not when a step replaces it. */
+function foodSheet(title, body, onClose, sticky) {
+  const dlg = $("#sheet"); hideToast();
+  dlg.innerHTML = `<div class="sheet-head"><h2 id="sheet-title" tabindex="-1">${esc(title)}</h2><button class="x" aria-label="Close">${ic("x")}</button></div><div class="sheet-body fs">${body}</div>`;
+  dlg.onclose = () => { if (dlg.open) return; /* a late event from the step before */ dlg.onclose = null; onClose?.(); };
+  $(".x", dlg).onclick = () => dlg.close();
+  dlg.onclick = ev => { if (ev.target === dlg && !sticky) dlg.close(); };
+  if (dlg.open) { dlg.scrollTop = 0; $("#sheet-title").focus({ preventScroll: true }); } else dlg.showModal();
+  return dlg;
+}
+function shutSheet() { const dlg = $("#sheet"); dlg.onclose = null; dlg.close(); }
+
+function needKey(next) { aiKey() ? next() : keySheet(next); }
+function keySheet(next, error) {
+  const dlg = foodSheet("Connect your Claude key", `
+    ${error ? `<p class="err" role="alert">${esc(error)}</p>` : ""}
+    <p>Scanning uses Claude Haiku 5.5 on your own Claude Console account, so you pay Anthropic directly for each scan.</p>
+    <form class="fs"><label>API key<input type="password" name="key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…" required></label>
+    <p class="err" role="alert" hidden></p><button class="btn accent">Check and save</button></form>
+    <p class="hintline">Create a key just for this app and give it a low spend limit in the <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a>. It's stored in this browser and sent only to Anthropic. Don't save it on a shared device.</p>`);
+  const f = $("form", dlg), err = $("form .err", dlg), btn = $("form .btn", dlg);
+  f.key.focus();
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    const key = f.key.value.trim(), fail = t => { err.textContent = t; err.hidden = false; btn.disabled = false; btn.textContent = "Check and save"; f.key.focus(); };
+    if (!/^sk-ant-(?!admin)[\w-]{20,}$/.test(key)) return fail("That doesn't look like a Claude API key. It should start with sk-ant-.");
+    err.hidden = true; btn.disabled = true; btn.textContent = "Checking…";
+    let K;
+    try { K = await sdk(); await client(K, key).models.retrieve(FOOD_MODEL); }
+    catch (e) { if (f.isConnected && dlg.open) fail(whyFailed(e, K)); return; }
+    if (!f.isConnected || !dlg.open) return;
+    localStorage.setItem(KEY_AI, key); shutSheet(); render();
+    if (next) next(); else toast("Claude key saved");
+  };
+}
+
+const sdk = () => import("./vendor/anthropic-sdk.mjs");
+/* dangerouslyAllowBrowser is right here only because each person brings their own key and this page has no server. */
+const client = (K, apiKey) => new K.Anthropic({ apiKey, dangerouslyAllowBrowser: true, timeout: 60000, maxRetries: 1 });
+function whyFailed(e, K) {
+  if (!K) return "Couldn't load the scanner. Check your connection and try again.";
+  if (e instanceof K.AuthenticationError) return "Claude didn't accept this key. Check it in the Claude Console, or make a new one.";
+  if (e instanceof K.PermissionDeniedError) return "This key isn't allowed to use Claude Haiku 5.5. Check its workspace in the Claude Console.";
+  if (e instanceof K.RateLimitError) return "Too many requests, or your spend limit is reached. Wait a minute, then check your limits in the Claude Console.";
+  if (e instanceof K.APIConnectionTimeoutError) return "Claude took too long to answer. Try again.";
+  if (e instanceof K.APIConnectionError) return "Couldn't reach Claude. Check your connection and try again.";
+  if (e instanceof K.BadRequestError && /credit|billing/i.test(e.message)) return "Your Claude Console account is out of credit. Add some, then try again.";
+  if (e instanceof K.APIError && e.status >= 500) return "Claude is busy right now. Try again in a minute.";
+  return e.friendly || "The estimate didn't come back in a usable form. Try again.";
+}
+
+/* Re-drawing on a canvas shrinks the photo, turns it upright, and drops its location data. */
+async function shrink(file) {
+  const url = URL.createObjectURL(file), im = new Image();
+  try {
+    im.src = url; await im.decode();
+    const r = Math.min(1, 1280 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(im.naturalWidth * r)); c.height = Math.max(1, Math.round(im.naturalHeight * r));
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", .85);
+  } finally { URL.revokeObjectURL(url); }
+}
+function pickPhoto(camera) {
+  if (!aiKey()) return keySheet(() => toast("Key saved. You can scan now", "Scan", () => pickPhoto(camera)));
+  const i = $("#photo"); i.value = ""; camera ? i.setAttribute("capture", "environment") : i.removeAttribute("capture");
+  i.onchange = async () => {
+    if (!i.files[0]) return;
+    let photo;
+    try { photo = await shrink(i.files[0]); } catch { return toast("This browser can't open that photo. Try a JPEG or a screenshot of it."); }
+    estimate({ photo });
+  };
+  i.click();
+}
+function describe(text = "") {
+  const dlg = foodSheet("Describe your meal", `<form class="fs"><label>What did you eat, and how much?<textarea name="t" maxlength="600" required placeholder="2 cups of rice, a bowl of dal, one chicken leg curry"></textarea></label><p class="hintline">Amounts help most: cups, spoons, pieces or grams.</p><button class="btn accent">Estimate calories</button></form>`);
+  const f = $("form", dlg); f.t.value = text; f.t.focus();
+  f.onsubmit = ev => { ev.preventDefault(); if (f.t.value.trim()) estimate({ text: f.t.value.trim() }); };
+}
+
+const numField = { type: "number" };
+const FOOD_SCHEMA = { type: "object", additionalProperties: false, required: ["is_food", "assumptions", "items", "kcal_low", "kcal_high", "meal"], properties: {
+  is_food: { type: "boolean", description: "False if there is no food, drink or nutrition label to read" },
+  assumptions: { type: "array", items: { type: "string" }, description: "Up to 4 short guesses that change the calories most, such as cooking oil, portion size or a hidden filling" },
+  items: { type: "array", items: { type: "object", additionalProperties: false, required: ["name", "grams", "kcal", "protein_g", "carbs_g", "fat_g"], properties: { name: { type: "string" }, grams: numField, kcal: numField, protein_g: numField, carbs_g: numField, fat_g: numField } } },
+  kcal_low: numField, kcal_high: numField, meal: { type: "string", description: "Short name for the whole meal, under 40 characters" } } };
+const FOOD_SYSTEM = `You estimate the calories and macros of meals for a personal food log.
+List each food or drink separately, with the edible weight in grams as served and the kcal, protein, carbs and fat for that weight. List cooking oil, ghee, sauces and dressings separately when they matter.
+Judge portions from the plate, cutlery, hands and packaging in view. The person lives in Bangladesh, so home-cooked South Asian food is likely, but go by what you see.
+If a nutrition label is readable, use its printed numbers for one serving, or for the whole pack when it is clearly a single portion, and say which in the assumptions.
+kcal_low and kcal_high are the honest range for the whole meal: wide when the portion or the oil is hard to judge. Do not round the estimate down to be encouraging.
+What the person tells you about the meal overrides what you see. Write in plain English.`;
+
+async function estimate(job) {
+  const ctl = new AbortController(), { photo, text, fix, prev } = job;
+  foodSheet(fix ? "Correcting the estimate" : "Working it out", `${photo ? `<img class="shot" src="${photo}" alt="Your photo">` : ""}<div class="wait"><p><b>${photo && !fix ? "Reading your photo…" : "Estimating calories…"}</b></p></div><button class="btn soft" id="f-stop">Cancel</button>`, () => { ctl.abort(); if (prev) review(prev); }, true);
+  $("#f-stop").onclick = () => $("#sheet").close();
+  say("Estimating calories");
+  const bad = t => Object.assign(new Error(t), { friendly: t });
+  let K;
+  try {
+    K = await sdk();
+    const ask = [photo && "Estimate the food in this photo.", text && `The person says they ate: ${text}`, fix && `Your earlier estimate: ${JSON.stringify(prev.items.map(x => ({ name: x.n, grams: x.g, kcal: x.k, protein_g: x.p, carbs_g: x.c, fat_g: x.f })))}\nThe person corrects it: ${fix}\nReturn the whole meal again. Change only what the correction affects.`].filter(Boolean).join("\n\n");
+    const content = [...(photo ? [{ type: "image", source: { type: "base64", media_type: "image/jpeg", data: photo.split(",")[1] } }] : []), { type: "text", text: ask }];
+    const r = await client(K, aiKey()).messages.create({ model: FOOD_MODEL, max_tokens: 16000, system: FOOD_SYSTEM, messages: [{ role: "user", content }], output_config: { effort: "medium", format: K.jsonSchemaOutputFormat(FOOD_SCHEMA) } }, { signal: ctl.signal });
+    if (r.stop_reason === "refusal") throw bad("Claude declined to read this one. Try another photo or describe the meal.");
+    if (r.stop_reason !== "end_turn") throw bad("The estimate didn't come back complete. Try again."); // cut off, or off-schema: don't read it
+    const o = JSON.parse(r.content.find(x => x.type === "text").text), num = (x, max) => Math.min(max, Math.max(0, +x || 0));
+    const items = (o.items || []).slice(0, 30).map(x => ({ n: String(x.name).slice(0, 80), g: Math.max(1, Math.round(num(x.grams, 5000))), k: num(x.kcal, 9000), p: num(x.protein_g, 900), c: num(x.carbs_g, 1500), f: num(x.fat_g, 900) }));
+    if (!o.is_food || !items.length) throw bad(photo ? "No food found in this photo. Try again closer up, with the whole plate in view." : "That doesn't read as food. Try naming the foods and amounts.");
+    if (ctl.signal.aborted) return;
+    const k = sum(items).k || 1;
+    review({ id: prev?.id, day: prev?.day || fDay(), n: String(o.meal || items[0].n).slice(0, 60), items, lo: Math.min(1, num(o.kcal_low, 9000) / k), hi: Math.max(1, num(o.kcal_high, 20000) / k), src: photo ? "photo" : "text", photo, text: [text, fix].filter(Boolean).join(". Also: "), notes: (o.assumptions || []).slice(0, 4), fresh: true });
+  } catch (e) {
+    if (ctl.signal.aborted) return;
+    if (K && e instanceof K.AuthenticationError) return keySheet(() => estimate(job), whyFailed(e, K));
+    foodSheet("That didn't work", `<p class="err" role="alert">${esc(whyFailed(e, K))}</p><button class="btn accent" id="f-retry">Try again</button><button class="btn soft" id="f-alt">${prev ? "Keep the earlier estimate" : "Describe it instead"}</button>`, prev && (() => review(prev)));
+    $("#f-retry").onclick = () => estimate(job); $("#f-alt").onclick = () => prev ? review(prev) : describe(text);
+  }
+}
+
+/* Check the estimate before it counts. Changing grams rescales that food here, with no new request. */
+function review(R) {
+  R.items.forEach(x => x.per ??= { g: x.g, k: x.k, p: x.p, c: x.c, f: x.f });
+  const d = R.day || fDay();
+  const dlg = foodSheet(R.id ? "Edit meal" : "Check the estimate", `
+    ${R.photo ? `<img class="shot" src="${R.photo}" alt="Your photo">` : ""}
+    <label>Meal<input id="r-n" maxlength="60" value="${esc(R.n)}"></label>
+    <div><div class="sum"><b></b><p id="r-range"></p></div><p id="r-mac" class="hintline"></p></div>
+    <ul class="parts">${R.items.map((x, i) => `<li><div><b>${esc(x.n)}</b><small data-k="${i}"></small></div><label><span class="sr">Grams of ${esc(x.n)}</span><input type="number" inputmode="numeric" min="1" max="5000" value="${x.g}" data-g="${i}"><i aria-hidden="true">g</i></label><button data-x="${i}" aria-label="Remove ${esc(x.n)}">${ic("x")}</button></li>`).join("")}</ul>
+    ${R.notes?.length ? `<div class="guess"><b>What Claude assumed</b><ul>${R.notes.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    <form class="fixit"><label>Something wrong?<input name="t" maxlength="300" placeholder="I ate half, no oil"></label><button class="btn soft">Correct it</button></form>
+    <div class="bar"><button class="btn accent" id="r-save"></button></div>`,
+    R.fresh && (() => toast("Meal not saved", "Reopen", () => review(R))), R.fresh);
+  const draw = () => {
+    const s = sum(R.items);
+    $(".sum b", dlg).innerHTML = `${n0(s.k)} <small>kcal</small>`;
+    $("#r-range").textContent = R.lo < .99 || R.hi > 1.01 ? `Likely ${n0(s.k * R.lo)} to ${n0(s.k * R.hi)}` : "";
+    $("#r-mac").textContent = `${n0(s.p)} g protein · ${n0(s.c)} g carbs · ${n0(s.f)} g fat`;
+    dlg.querySelectorAll("[data-k]").forEach(el => { const x = R.items[el.dataset.k]; el.textContent = `${n0(x.k)} kcal · ${n0(x.p)} g protein`; });
+    $("#r-save").textContent = R.id ? "Save changes" : `Add to ${dayName(d)}`;
+  };
+  draw();
+  $("#r-n").oninput = ev => R.n = ev.target.value;
+  dlg.querySelectorAll("[data-g]").forEach(el => el.oninput = () => {
+    const x = R.items[el.dataset.g], g = Math.min(5000, parseFloat(el.value)); if (!(g > 0)) return;
+    for (const m of "kpcf") x[m] = x.per[m] * g / x.per.g; x.g = g; draw();
+  });
+  dlg.querySelectorAll("[data-x]").forEach(el => el.onclick = () => {
+    if (R.items.length < 2) return toast("A meal needs at least one food");
+    const [gone] = R.items.splice(+el.dataset.x, 1); review(R); say(`${gone.n} removed`);
+  });
+  $(".fixit", dlg).onsubmit = ev => { ev.preventDefault(); const fix = ev.target.t.value.trim(); if (!fix) return ev.target.t.focus(); needKey(() => estimate({ photo: R.photo, text: R.text, fix, prev: R })); };
+  $("#r-save").onclick = () => { shutSheet(); const r1 = x => Math.round(x * 10) / 10;
+    addMeal({ ...R, day: d, n: R.n.trim() || R.items[0].n, items: R.items.map(({ n, g, k, p, c, f }) => ({ n, g, k: r1(k), p: r1(p), c: r1(c), f: r1(f) })) }); };
+}
+
+function typeIn(m, day) {
+  const s = m ? sum(m.items) : {}, box = (n, l, req) => `<label>${l}<input name="${n}" type="number" inputmode="decimal" min="0" max="9999" step="any" ${req ? "required" : ""} value="${s[n] ?? ""}"></label>`;
+  const dlg = foodSheet(m ? "Edit meal" : "Type in a meal", `<form class="fs"><label>Meal<input name="n" maxlength="60" required value="${esc(m?.n)}"></label><div class="pair">${box("k", "Calories (kcal)", 1)}${box("p", "Protein (g)")}${box("c", "Carbs (g)")}${box("f", "Fat (g)")}</div><button class="btn accent">${m ? "Save changes" : `Add to ${dayName(fDay())}`}</button></form>`);
+  const f = $("form", dlg); if (!m) f.n.focus();
+  f.onsubmit = ev => { ev.preventDefault(); const val = x => parseFloat(f.elements[x].value) || 0, n = f.elements.n.value.trim(); if (!n) return; shutSheet();
+    addMeal({ id: m?.id, day, n, lo: 1, hi: 1, src: "hand", items: [{ n, g: 0, k: val("k"), p: val("p"), c: val("c"), f: val("f") }] }); };
+}
+function goalSheet() {
+  const g = goal(), tip = NUTRITION[S.phase][0];
+  const dlg = foodSheet(`Phase ${S.phase} target`, `<form class="fs"><div class="pair"><label>Calories a day<input name="k" type="number" inputmode="numeric" min="1200" max="6000" required value="${g.k || ""}"></label><label>Protein a day (g)<input name="p" type="number" inputmode="numeric" min="40" max="400" required value="${g.p}"></label></div><div class="guess"><b>${esc(tip[1])}</b><p>${esc(tip[2])}</p></div><button class="btn accent">Save target</button></form>`);
+  const f = $("form", dlg);
+  f.onsubmit = ev => { ev.preventDefault(); (S.goals ??= {})[S.phase] = { k: +f.k.value, p: +f.p.value }; save(); shutSheet(); render(); toast("Target saved"); };
+}
+
 /* ---------- Router ---------- */
 let focusNext = null;
-const VIEWS = { today: renderToday, week: renderWeek, library: renderLibrary, progress: renderProgress, guide: renderGuide };
+const VIEWS = { today: renderToday, week: renderWeek, food: renderFood, library: renderLibrary, progress: renderProgress, guide: renderGuide };
 function render() {
   const v = (location.hash.slice(1) || "today");
   if(player.open)exitSession();
