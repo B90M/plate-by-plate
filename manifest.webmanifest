@@ -3,8 +3,8 @@
  "short_name": "Plate by Plate",
  "start_url": "./#today",
  "display": "standalone",
- "background_color": "#ECEDEF",
- "theme_color": "#ECEDEF",
+ "background_color": "#f6f4ee",
+ "theme_color": "#f6f4ee",
  "icons": [
   {
    "src": "icon-192.png",
