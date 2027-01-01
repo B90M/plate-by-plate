@@ -725,11 +725,12 @@ dialog.sheet[open]{transform:none}
 
 /* Toast */
 .toast{position:fixed;inset:calc(var(--head) + 12px + env(safe-area-inset-top)) 16px auto;margin:0 auto;width:fit-content;max-width:min(480px,calc(100vw - 32px));border:0;border-radius:18px;padding:6px 6px 6px 18px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;line-height:1.35;box-shadow:var(--float)}
-.toast:popover-open{display:flex;align-items:center;gap:6px}
+.toast{display:none;z-index:50}/* .on, not :popover-open, so it also works without the Popover API */
+.toast.on{display:flex;align-items:center;gap:6px}
 .toast span{padding:8px 0;margin-right:6px}
 .toast button{border:0;border-radius:12px;min-height:44px;min-width:44px;padding:0 14px;background:color-mix(in srgb,var(--bg) 16%,transparent);color:inherit;font-weight:700;flex:none}
 .toast #toast-x{background:none;padding:0}
-@media(prefers-reduced-motion:no-preference){.toast:popover-open{animation:toastIn .25s var(--ease)}@keyframes toastIn{from{opacity:0;transform:translateY(-12px)}}}
+@media(prefers-reduced-motion:no-preference){.toast.on{animation:toastIn .25s var(--ease)}@keyframes toastIn{from{opacity:0;transform:translateY(-12px)}}}
 
 /* Today: day strip */
 .days button{position:relative}
@@ -1824,14 +1825,13 @@ const say = t => { $("#live").textContent = ""; setTimeout(() => $("#live").text
 
 /* One toast at a time. It waits while hovered or focused, so Undo is always reachable. */
 let toastT;
-function hideToast() { clearTimeout(toastT); const t = $("#toast"); if (t.matches(":popover-open")) t.hidePopover(); }
+function hideToast() { clearTimeout(toastT); const t = $("#toast"); if (t.classList.contains("on")) { t.classList.remove("on"); t.hidePopover?.(); } }
 function toast(text, label, action) {
   const t = $("#toast"), b = $("#toast-a");
-  if (!t.showPopover) return say(text);
   hideToast();
   $("#toast-t").textContent = text;
   b.hidden = !action; b.textContent = label || ""; b.onclick = () => { hideToast(); action(); };
-  t.showPopover(); say(text + (action ? ". Actions available" : ""));
+  t.classList.add("on"); t.showPopover?.(); say(text + (action ? ". Actions available" : ""));
   const arm = () => { clearTimeout(toastT); toastT = setTimeout(() => t.matches(":hover,:focus-within") ? arm() : hideToast(), action ? 8000 : 4000); };
   arm();
 }
@@ -1888,7 +1888,10 @@ function currentBlock() {
 
 /* ---------- Phase switch ---------- */
 function setPhase(p) {
-  S.phase = p; save();
+  S.phase = p; save(); applyPhase();
+}
+function applyPhase() {
+  const p = S.phase;
   document.body.dataset.phase = p;
   document.querySelectorAll(".phase-switch button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.p === p)));
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).getPropertyValue("--bg").trim();
@@ -1958,9 +1961,9 @@ function logbook(){
  return '<section class="ledger"><div class="card"><h2>Training history</h2>'+(dates.length?'<p>'+plural(dates.length,'active day')+' · '+plural(record,'set')+' on your busiest day</p><ul>'+dates.slice(0,7).map(d=>'<li>'+fmtDate(d)+'<b>'+plural(history[d],'set')+'</b></li>').join('')+'</ul>':'<p>No sets yet. Finish your first set on Today and it shows up here.</p>')
  +'</div><div class="card"><h2>Best reps</h2>'+(bests.length?'<p>Most reps in a single set</p><ul>'+bests.map(([id,n])=>'<li>'+esc(EX[id].name)+'<b>'+Number(n)+'</b></li>').join('')+'</ul>':'<p>No bests yet. Enter your reps during a guided session to record one.</p>')+'</div></section>'
 }
-let interval,undo,deadline,resting=false,wake
+let interval,undo,deadline,resting=false,wake,waking=false
 /* Keep the screen on while a session is open; browsers drop the lock when the tab is hidden. */
-async function holdScreen(){try{if(player.open&&!wake&&!document.hidden){const w=await navigator.wakeLock?.request('screen');if(!w)return;if(!player.open){w.release();return}wake=w;w.onrelease=()=>{if(wake===w)wake=null}}}catch{}}
+async function holdScreen(){if(!player.open||wake||waking||document.hidden)return;waking=true;try{const w=await navigator.wakeLock?.request('screen');if(!w)return;if(!player.open){w.release();return}wake=w;w.onrelease=()=>{if(wake===w)wake=null}}catch{}finally{waking=false}}
 document.addEventListener('visibilitychange',holdScreen)
 function exitSession(){
  clearInterval(interval)
@@ -2000,12 +2003,12 @@ function coach(){
  if(input&&!input.reportValidity())return
  undo={key,n,best:{...S.best}}
  if(input?.value){S.best??={};S.best[e.id]=Math.max(S.best[e.id]||0,+input.value)}
- const record=input?.value&&best&&+input.value>best
+ const record=input?.value&&+input.value>(best||0)
  toggleSet(i,n+1);navigator.vibrate?.(25)
  const j=nextMove();let sec=restFor(it)
  if(j<0||!sec){coach();return}
  const up=plan().items[j],upEx=EX[up.id]
- stage('<div class="finish"><h2>Rest</h2>'+(record?'<p class="record">New best: '+Number(input.value)+' reps</p>':'')+'<div id="remain" role="timer"></div><div class="upnext">'+img(up.id)+'<div><small>Up next</small><b>'+esc(upEx.name)+'</b><span>Set '+(setsDone(j)+1)+' of '+up.s+' · '+esc(up.r)+'</span></div></div></div><div class="dock"><button class="action" id="skip">Skip rest</button><button id="more">+15 s</button>'+undoButton()+'</div>')
+ stage('<div class="finish"><h2>Rest</h2>'+(record?'<p class="record">'+(best?'New':'First')+' best: '+Number(input.value)+' reps</p>':'')+'<div id="remain" role="timer"></div><div class="upnext">'+img(up.id)+'<div><small>Up next</small><b>'+esc(upEx.name)+'</b><span>Set '+(setsDone(j)+1)+' of '+up.s+' · '+esc(up.r)+'</span></div></div></div><div class="dock"><button class="action" id="skip">Skip rest</button><button id="more">+15 s</button>'+undoButton()+'</div>')
  resting=true
  deadline=Date.now()+sec*1000
  const tick=()=>{let left=Math.ceil((deadline-Date.now())/1000);if(left<=0){beep();navigator.vibrate?.([200,100,200]);coach()}else {const dial=$('#remain');dial.textContent=fmt(left);dial.style.setProperty('--left',Math.min(100,left/sec*100)+'%')}}
@@ -2417,7 +2420,8 @@ function renderProgress() {
     if (had) had.v = val; else S[key].push({ d, v: val });
     save(); renderProgress(); $(`#${f.id} button`).focus({ preventScroll: true });
     toast(`${what} ${had ? "updated" : "saved"}: ${val} ${unit}`, "Undo", () => {
-      if (had) S[key].find(x => x.d === d).v = prev; else S[key] = S[key].filter(x => x.d !== d);
+      const cur = S[key].find(x => x.d === d);
+      if (had) { if (cur) cur.v = prev; } else S[key] = S[key].filter(x => x.d !== d);
       save(); if ($("#v-progress").classList.contains("on")) renderProgress();
     });
   };
@@ -2503,6 +2507,12 @@ function render() {
 }
 window.addEventListener("hashchange", () => { render(); window.scrollTo({ top: 0 });
   if (focusNext) { const el = $(focusNext); focusNext = null; if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: "center" }); } }
+});
+/* Another tab saved: take its data, so this tab's next save doesn't overwrite it. */
+window.addEventListener("storage", ev => {
+  if (ev.key !== KEY || !ev.newValue) return;
+  Object.assign(S, JSON.parse(ev.newValue));
+  if (!player.open) applyPhase();
 });
 setPhase(S.phase);
 </script>
